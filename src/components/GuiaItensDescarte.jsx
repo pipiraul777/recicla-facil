@@ -9,14 +9,25 @@ import './GuiaItensDescarte.css'
  *
  * @param {Object} props
  * @param {Function} [props.onSelecionarItem] - Callback opcional para sincronizar busca com a lista principal
+ * @param {string} [props.itemFocadoId] - ID de item forçado externamente (ex.: vindo de busca)
  */
-export function GuiaItensDescarte({ onSelecionarItem }) {
-  const [itemAtivoId, setItemAtivoId] = useState('papel')
+export function GuiaItensDescarte({ onSelecionarItem, itemFocadoId }) {
+  const [itemManualId, setItemManualId] = useState('papel')
+  const [prevFocado, setPrevFocado] = useState(itemFocadoId)
 
+  // Ajusta o item ativo quando uma seleção externa ocorre (padrão React oficial)
+  if (itemFocadoId !== prevFocado) {
+    setPrevFocado(itemFocadoId)
+    if (itemFocadoId && PONTOS_POR_ITEM.some((i) => i.id === itemFocadoId)) {
+      setItemManualId(itemFocadoId)
+    }
+  }
+
+  const itemAtivoId = itemManualId
   const itemAtivo = PONTOS_POR_ITEM.find((i) => i.id === itemAtivoId) || PONTOS_POR_ITEM[0]
 
   const handleItemClick = (id) => {
-    setItemAtivoId(id)
+    setItemManualId(id)
   }
 
   const handleFiltrarNosPontos = () => {

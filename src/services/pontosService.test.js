@@ -6,6 +6,7 @@ import {
   obterTodosPontos,
   obterCategorias,
   obterPontosPorItem,
+  identificarDestinoItem,
 } from './pontosService.js'
 
 describe('Validação dos Critérios de Aceite BDD - Pontos de Coleta', () => {
@@ -234,6 +235,94 @@ describe('Validação dos Critérios de Aceite BDD - Pontos de Coleta', () => {
       assert.equal(ids.includes('medicamentos'), true)
       assert.equal(ids.includes('oleo-cozinha'), true)
       assert.equal(ids.includes('moveis-entulho'), true)
+    })
+  })
+
+  // =========================================================================
+  // CENÁRIO 7: Resolução Universal de Busca por Itens e Destinação Precisa
+  // =========================================================================
+  describe('Cenário 7: Resolução Universal de Busca por Itens e Destinação de Resíduos [RN-07]', () => {
+    it('deve identificar e destinar vidros e garrafas para Coleta Seletiva (lixeira verde)', () => {
+      const destino = identificarDestinoItem('garrafa de vidro')
+      assert.notEqual(destino, null)
+      assert.equal(destino.encontrado, true)
+      assert.equal(destino.categoriaId, 'coleta-seletiva')
+      assert.equal(destino.pontoDestinoId, 'lixeiras-publicas')
+
+      // Busca por apenas "vidro"
+      const destinoVidro = identificarDestinoItem('vidro')
+      assert.notEqual(destinoVidro, null)
+      assert.equal(destinoVidro.pontoDestinoId, 'lixeiras-publicas')
+    })
+
+    it('deve destinar espelhos, cerâmicas e louças para Coleta Comum (Rejeitos) com alerta de segurança', () => {
+      const destinoEspelho = identificarDestinoItem('espelho')
+      assert.notEqual(destinoEspelho, null)
+      assert.equal(destinoEspelho.categoriaId, 'coleta-comum')
+      assert.equal(destinoEspelho.pontoDestinoId, 'lixeira-domiciliar')
+      assert.equal(destinoEspelho.alerta?.includes('Não coloque na lixeira verde'), true)
+
+      const destinoPrato = identificarDestinoItem('prato quebrado')
+      assert.notEqual(destinoPrato, null)
+      assert.equal(destinoPrato.pontoDestinoId, 'lixeira-domiciliar')
+    })
+
+    it('deve destinar óleo de cozinha usado para Ecopontos e PEVs parceiros com instrução em PET', () => {
+      const destinoOleo = identificarDestinoItem('óleo de cozinha')
+      assert.notEqual(destinoOleo, null)
+      assert.equal(destinoOleo.categoriaId, 'ecopontos')
+      assert.equal(destinoOleo.pontoDestinoId, 'ecopontos-municipais')
+      assert.equal(destinoOleo.comoDescartar.includes('PET'), true)
+    })
+
+    it('deve destinar caixas de pizza engorduradas e rejeitos sanitários para Coleta Comum', () => {
+      const destinoPizza = identificarDestinoItem('caixa de pizza')
+      assert.notEqual(destinoPizza, null)
+      assert.equal(destinoPizza.categoriaId, 'coleta-comum')
+      assert.equal(destinoPizza.pontoDestinoId, 'lixeira-domiciliar')
+
+      const destinoFralda = identificarDestinoItem('fralda descartavel')
+      assert.notEqual(destinoFralda, null)
+      assert.equal(destinoFralda.pontoDestinoId, 'lixeira-domiciliar')
+    })
+
+    it('deve destinar móveis velhos, sofás, colchões e restos de poda para Ecopontos', () => {
+      const destinoSofa = identificarDestinoItem('sofá velho')
+      assert.notEqual(destinoSofa, null)
+      assert.equal(destinoSofa.categoriaId, 'ecopontos')
+      assert.equal(destinoSofa.pontoDestinoId, 'ecopontos-municipais')
+    })
+
+    it('deve destinar pilhas, eletrônicos, carregadores e remédios para Logística Reversa', () => {
+      const destinoPilha = identificarDestinoItem('pilha recarregavel')
+      assert.notEqual(destinoPilha, null)
+      assert.equal(destinoPilha.categoriaId, 'logistica-reversa')
+      assert.equal(destinoPilha.pontoDestinoId, 'postos-comercio-farmacia')
+
+      const destinoNotebook = identificarDestinoItem('computador notebook')
+      assert.notEqual(destinoNotebook, null)
+      assert.equal(destinoNotebook.categoriaId, 'logistica-reversa')
+
+      const destinoRemedio = identificarDestinoItem('paracetamol vencido')
+      assert.notEqual(destinoRemedio, null)
+      assert.equal(destinoRemedio.categoriaId, 'logistica-reversa')
+    })
+
+    it('filtrarPontos deve garantir que o ponto correto seja retornado ao buscar por qualquer item cotidiano', () => {
+      const pontosVidro = filtrarPontos({ termoBusca: 'garrafa de vidro' })
+      assert.equal(pontosVidro.some((p) => p.id === 'lixeiras-publicas'), true)
+
+      const pontosEspelho = filtrarPontos({ termoBusca: 'espelho' })
+      assert.equal(pontosEspelho.some((p) => p.id === 'lixeira-domiciliar'), true)
+
+      const pontosOleo = filtrarPontos({ termoBusca: 'oleo de cozinha' })
+      assert.equal(pontosOleo.some((p) => p.id === 'ecopontos-municipais'), true)
+
+      const pontosPizza = filtrarPontos({ termoBusca: 'caixa de pizza' })
+      assert.equal(pontosPizza.some((p) => p.id === 'lixeira-domiciliar'), true)
+
+      const pontosSofa = filtrarPontos({ termoBusca: 'sofa' })
+      assert.equal(pontosSofa.some((p) => p.id === 'ecopontos-municipais'), true)
     })
   })
 })

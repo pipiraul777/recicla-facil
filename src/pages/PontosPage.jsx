@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react'
 import { pontosDeColeta } from '../data/pontosDeColeta.js'
-import { filtrarPontos } from '../services/pontosService.js'
+import { filtrarPontos, identificarDestinoItem } from '../services/pontosService.js'
 import { FiltrosPontos } from '../components/FiltrosPontos.jsx'
 import { PontosGrid } from '../components/PontosGrid.jsx'
 import { EmptyState } from '../components/EmptyState.jsx'
 import { GuiaItensDescarte } from '../components/GuiaItensDescarte.jsx'
+import { ResultadoDestinacao } from '../components/ResultadoDestinacao.jsx'
 import './PontosPage.css'
 
 /**
@@ -14,6 +15,7 @@ import './PontosPage.css'
 export function PontosPage() {
   const [termoBusca, setTermoBusca] = useState('')
   const [categoriaAtiva, setCategoriaAtiva] = useState('todos')
+  const [itemFocadoId, setItemFocadoId] = useState(null)
 
   // Filtra os pontos com base na categoria e no termo pesquisado
   const pontosFiltrados = useMemo(() => {
@@ -24,6 +26,11 @@ export function PontosPage() {
     })
   }, [categoriaAtiva, termoBusca])
 
+  // Identifica o destino específico do item quando o usuário realiza uma busca
+  const destinoIdentificado = useMemo(() => {
+    return identificarDestinoItem(termoBusca)
+  }, [termoBusca])
+
   const handleLimparFiltros = () => {
     setTermoBusca('')
     setCategoriaAtiva('todos')
@@ -32,6 +39,14 @@ export function PontosPage() {
   const handleSelecionarItem = (nomeItem) => {
     setTermoBusca(nomeItem)
     setCategoriaAtiva('todos')
+  }
+
+  const handleAbrirGuiaItem = (itemId) => {
+    setItemFocadoId(itemId)
+    const secaoItens = document.getElementById('itens')
+    if (secaoItens) {
+      secaoItens.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (
@@ -65,7 +80,10 @@ export function PontosPage() {
 
         {/* 1. SEÇÃO DE PONTOS DE COLETA POR ITEM (DESTAQUE VISÍVEL) */}
         <div id="itens">
-          <GuiaItensDescarte onSelecionarItem={handleSelecionarItem} />
+          <GuiaItensDescarte
+            onSelecionarItem={handleSelecionarItem}
+            itemFocadoId={itemFocadoId}
+          />
         </div>
 
         {/* 2. SEÇÃO DE BUSCA E FILTROS DE PONTOS URBANOS */}
@@ -87,6 +105,15 @@ export function PontosPage() {
             onLimpar={handleLimparFiltros}
             totalResultados={pontosFiltrados.length}
           />
+
+          {/* Destinação em Destaque para o Item Pesquisado */}
+          {destinoIdentificado && (
+            <ResultadoDestinacao
+              destino={destinoIdentificado}
+              termoPesquisado={termoBusca}
+              onVerGuiaItem={handleAbrirGuiaItem}
+            />
+          )}
 
           {/* Exibição da Grade de Pontos ou Estado Vazio */}
           {pontosFiltrados.length > 0 ? (

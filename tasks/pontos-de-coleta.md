@@ -15,6 +15,7 @@ graph TD
     TASK-03 --> TASK-05["TASK-05: Tela Principal e Layout Responsivo (ui)"]
     TASK-04 --> TASK-05
     TASK-05 --> TASK-06["TASK-06: Suíte de Testes dos Cenários de Aceite BDD (test)"]
+    TASK-06 --> TASK-07["TASK-07: Resolução Universal de Busca por Itens e Destinação de Resíduos (feature)"]
 ```
 
 ---
@@ -169,4 +170,34 @@ graph TD
   - Relatório de execução limpo sem falhas.
 - **Critérios de Verificação:**
   - Execução de `npm test` finaliza com código de saída 0 e todas as asserções validadas.
+- **Notas de Revisão:** Nenhuma
+
+---
+
+### [TASK-07] Resolução Universal de Busca por Itens e Destinação Precisa de Resíduos
+- **Camada:** `feature`
+- **Status:** `approved`
+- **Depende de:** `TASK-06`
+- **Arquivos Afetados:**
+  - `src/data/dicionarioResiduos.js`
+  - `src/data/pontosDeColeta.js`
+  - `src/services/pontosService.js`
+  - `src/components/ResultadoDestinacao.jsx`
+  - `src/components/ResultadoDestinacao.css`
+  - `src/components/GuiaItensDescarte.jsx`
+  - `src/pages/PontosPage.jsx`
+  - `src/services/pontosService.test.js`
+- **Descrição Detalhada:**
+  Expandir o sistema de busca para que qualquer resíduo, material ou objeto cotidiano pesquisado (vidro, óleo de cozinha, espelho, caixa de pizza, sofá, pilhas, remédios, eletrônicos, etc.) seja prontamente identificado e destinado ao ponto de descarte correto:
+  - Criar catálogo abrangente em `src/data/dicionarioResiduos.js`.
+  - Enriquecer `pontosDeColeta.js` com vidros, óleo, eletrônicos volumosos e rejeitos de difícil reciclagem.
+  - Criar função `identificarDestinoItem(termo)` em `src/services/pontosService.js`.
+  - Criar componente visual `ResultadoDestinacao.jsx` para apresentar o destino imediato com badge colorido, orientações de preparo e dica de sustentabilidade.
+  - Integrar com `PontosPage.jsx` e `GuiaItensDescarte.jsx`, sincronizando chips e buscas.
+  - Adicionar testes de aceitação BDD (Cenário 7) com 100% de cobertura.
+- **Definição de Conclusão (DoD):**
+  - Módulos criados e integrados sem erros de lint (`oxlint`) e com build bem-sucedido.
+  - Testes cobrindo vidros, óleo de cozinha, espelhos, caixas de pizza, eletrônicos e pilhas.
+- **Critérios de Verificação:**
+  - `npm test && npm run lint && npm run build` passando limpo.
 - **Notas de Revisão:** Nenhuma

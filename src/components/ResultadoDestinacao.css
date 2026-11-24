@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Card de Destinação Imediata de Resíduo (Mobile-First)
+   ========================================================================== */
+
+.resultado-destinacao-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-left-width: 6px;
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.resultado-destinacao-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* 1. Cabeçalho */
+.destinacao-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.destinacao-icon-wrapper {
+  background: #f1f8e9;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.destinacao-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.destinacao-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.destinacao-tag-busca {
+  font-size: 0.78rem;
+  color: #546e7a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.destinacao-termo-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a252c;
+  line-height: 1.3;
+}
+
+/* 2. Corpo */
+.destinacao-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.destinacao-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #78909c;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.destinacao-bloco-destino {
+  display: flex;
+  flex-direction: column;
+}
+
+.destinacao-ponto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.badge-bullet {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.destinacao-instrucoes-texto {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #37474f;
+}
+
+/* 3. Alerta / Dica */
+.destinacao-alerta-box {
+  background-color: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+}
+
+.destinacao-alerta-texto {
+  display: block;
+  font-size: 0.84rem;
+  color: #b78103;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* 4. Rodapé / Ação Rápida */
+.destinacao-footer {
+  padding-top: 0.25rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.btn-ver-guia {
+  width: 100%;
+  min-height: 44px; /* Touch target >= 44px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: #f5f5f5;
+  color: #2e7d32;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.btn-ver-guia:hover {
+  background-color: #e8f5e9;
+  border-color: #c8e6c9;
+  color: #1b5e20;
+  transform: translateY(-2px);
+}
+
+.btn-ver-guia:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   Progressive Enhancement (Tablet & Desktop >= 640px)
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .resultado-destinacao-card {
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .destinacao-termo-title {
+    font-size: 1.3rem;
+  }
+
+  .btn-ver-guia {
+    width: auto;
+    padding: 0.65rem 1.25rem;
+  }
+}
