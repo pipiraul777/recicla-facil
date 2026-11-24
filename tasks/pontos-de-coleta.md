@@ -1,7 +1,7 @@
 # Listagem de Pontos de Coleta — Plano Técnico de Tarefas
 
 - **Especificação:** `specs/pontos-de-coleta.md`
-- **Status Geral:** `pending`
+- **Status Geral:** `approved`
 
 ---
 
@@ -23,7 +23,7 @@ graph TD
 
 ### [TASK-01] Modelagem de Dados e Dataset Inicial dos Pontos de Coleta
 - **Camada:** `data_model`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `Nenhuma`
 - **Arquivos Afetados:**
   - `src/data/pontosDeColeta.js`
@@ -48,7 +48,7 @@ graph TD
 
 ### [TASK-02] Serviço de Busca, Filtragem e Normalização Textual
 - **Camada:** `service`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-01`
 - **Arquivos Afetados:**
   - `src/services/pontosService.js`
@@ -72,7 +72,7 @@ graph TD
 
 ### [TASK-03] Componentes Visuais dos Cartões de Descarte (PontoCard e PontosGrid)
 - **Camada:** `ui`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-01`
 - **Arquivos Afetados:**
   - `src/components/PontoCard.jsx`
@@ -97,7 +97,7 @@ graph TD
 
 ### [TASK-04] Controles de Busca, Filtros por Categoria e Estado Vazio (EmptyState)
 - **Camada:** `ui`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-02`
 - **Arquivos Afetados:**
   - `src/components/FiltrosPontos.jsx`
@@ -126,7 +126,7 @@ graph TD
 
 ### [TASK-05] Integração da Tela Principal de Pontos e Layout Responsivo
 - **Camada:** `ui`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-03`, `TASK-04`
 - **Arquivos Afetados:**
   - `src/pages/PontosPage.jsx`
@@ -151,7 +151,7 @@ graph TD
 
 ### [TASK-06] Suíte de Testes dos Cenários de Aceite BDD
 - **Camada:** `test`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-05`
 - **Arquivos Afetados:**
   - `src/services/pontosService.test.js`

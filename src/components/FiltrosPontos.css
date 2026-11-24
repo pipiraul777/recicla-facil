@@ -1,0 +1,183 @@
+/* ==========================================================================
+   FiltrosPontos - Mobile-First Styles & Native Microinteractions
+   ========================================================================== */
+
+.filtros-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+/* 1. Barra de Busca Textual */
+.busca-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.busca-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #37474f;
+}
+
+.busca-input-box {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 2px solid #c8e6c9;
+  border-radius: 28px;
+  padding: 0.2rem 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 48px; /* Touch target amigável */
+}
+
+.busca-input-box:focus-within {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
+
+.busca-icon {
+  font-size: 1.1rem;
+  margin-right: 0.6rem;
+  user-select: none;
+}
+
+.busca-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  color: #263238;
+  background: transparent;
+  padding: 0.5rem 0;
+  width: 100%;
+}
+
+.busca-input::placeholder {
+  color: #90a4ae;
+}
+
+.busca-btn-limpar {
+  background: none;
+  border: none;
+  color: #78909c;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.busca-btn-limpar:hover {
+  color: #263238;
+  background-color: #eceff1;
+}
+
+/* 2. Chips de Categorias */
+.categorias-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.categoria-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #ffffff;
+  border: 1.5px solid #cfd8dc;
+  color: #455a64;
+  padding: 0.55rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px; /* Touch target mínimo de 44px para mobile */
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  user-select: none;
+}
+
+/* Microinteração de Hover */
+@media (hover: hover) {
+  .categoria-chip:hover {
+    border-color: #81c784;
+    color: #1b5e20;
+    transform: translateY(-1px);
+  }
+}
+
+/* Microinteração de Active/Clique */
+.categoria-chip:active {
+  transform: scale(0.97);
+}
+
+.categoria-chip.active {
+  background-color: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(46, 125, 50, 0.25);
+}
+
+.categoria-chip-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* 3. Indicador de Status e Reset */
+.filtros-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #546e7a;
+  padding: 0.25rem 0.5rem;
+}
+
+.filtros-status-count {
+  font-weight: 500;
+}
+
+.filtros-btn-reset {
+  background: none;
+  border: none;
+  color: #2e7d32;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+  transition: color 0.15s ease;
+}
+
+.filtros-btn-reset:hover {
+  color: #1b5e20;
+}
+
+/* Progressive Enhancement (>= 640px) */
+@media (min-width: 640px) {
+  .filtros-container {
+    gap: 1.5rem;
+  }
+
+  .busca-input {
+    font-size: 1rem;
+  }
+
+  .categoria-chip {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+  }
+}
