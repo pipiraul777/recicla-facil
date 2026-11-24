@@ -115,6 +115,43 @@
   margin: 0 auto;
 }
 
+/* 3.1. Seção de Pontos Gerais */
+.secao-pontos-gerais {
+  margin-top: 1rem;
+}
+
+.secao-pontos-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.secao-pontos-badge {
+  display: inline-block;
+  background-color: #e0f2f1;
+  color: #00695c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.7rem;
+  border-radius: 16px;
+  margin-bottom: 0.4rem;
+}
+
+.secao-pontos-title {
+  color: #1b5e20;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.secao-pontos-desc {
+  color: #546e7a;
+  font-size: 0.88rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
 /* 4. Guia de Cores da Reciclagem */
 .guia-cores-section {
   margin-top: 3.5rem;

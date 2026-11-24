@@ -4,11 +4,12 @@ import { filtrarPontos } from '../services/pontosService.js'
 import { FiltrosPontos } from '../components/FiltrosPontos.jsx'
 import { PontosGrid } from '../components/PontosGrid.jsx'
 import { EmptyState } from '../components/EmptyState.jsx'
+import { GuiaItensDescarte } from '../components/GuiaItensDescarte.jsx'
 import './PontosPage.css'
 
 /**
  * Página principal de Listagem de Pontos de Coleta.
- * Atende aos requisitos funcionais e BDD de specs/pontos-de-coleta.md.
+ * Exibe tanto o guia detalhado por item quanto a grade de pontos de coleta urbana.
  */
 export function PontosPage() {
   const [termoBusca, setTermoBusca] = useState('')
@@ -28,6 +29,11 @@ export function PontosPage() {
     setCategoriaAtiva('todos')
   }
 
+  const handleSelecionarItem = (nomeItem) => {
+    setTermoBusca(nomeItem)
+    setCategoriaAtiva('todos')
+  }
+
   return (
     <div className="pontos-page-layout">
       {/* Cabeçalho da Aplicação */}
@@ -38,47 +44,64 @@ export function PontosPage() {
             <span className="logo-text">ReciclaFácil</span>
           </a>
           <nav className="site-nav" aria-label="Navegação principal">
-            <a href="#inicio" className="nav-link">Início</a>
-            <a href="#pontos" className="nav-link active" aria-current="page">Pontos de Coleta</a>
-            <a href="#dicas" className="nav-link">Dicas</a>
+            <a href="#itens" className="nav-link">Pontos por Item</a>
+            <a href="#busca-pontos" className="nav-link active" aria-current="page">Guia de Pontos</a>
+            <a href="#cores" className="nav-link">Cores da Reciclagem</a>
           </nav>
         </div>
       </header>
 
       {/* Conteúdo Principal */}
-      <main className="main-container" id="pontos">
+      <main className="main-container" id="inicio">
+        {/* Hero Introdutório */}
         <header className="page-intro-header">
           <span className="page-intro-tag">Coleta Urbana & Sustentabilidade</span>
           <h1 className="page-intro-title">Guia de Onde Descartar</h1>
           <p className="page-intro-subtitle">
-            Entenda qual é a destinação correta para cada categoria de lixo urbano,
-            identificando o local ideal de descarte e prevenindo a poluição ambiental.
+            Consulte o ponto de coleta correto para cada item do seu dia a dia,
+            evitando a contaminação do meio ambiente e promovendo o descarte consciente.
           </p>
         </header>
 
-        {/* Barra de Filtros e Busca Interativa */}
-        <FiltrosPontos
-          termoBusca={termoBusca}
-          onTermoChange={setTermoBusca}
-          categoriaAtiva={categoriaAtiva}
-          onCategoriaChange={setCategoriaAtiva}
-          onLimpar={handleLimparFiltros}
-          totalResultados={pontosFiltrados.length}
-        />
+        {/* 1. SEÇÃO DE PONTOS DE COLETA POR ITEM (DESTAQUE VISÍVEL) */}
+        <div id="itens">
+          <GuiaItensDescarte onSelecionarItem={handleSelecionarItem} />
+        </div>
 
-        {/* Exibição da Grade de Pontos ou Estado Vazio */}
-        {pontosFiltrados.length > 0 ? (
-          <PontosGrid pontos={pontosFiltrados} />
-        ) : (
-          <EmptyState
+        {/* 2. SEÇÃO DE BUSCA E FILTROS DE PONTOS URBANOS */}
+        <section id="busca-pontos" className="secao-pontos-gerais" aria-label="Busca de pontos de coleta">
+          <div className="secao-pontos-header">
+            <span className="secao-pontos-badge">Categorias Urbanas</span>
+            <h2 className="secao-pontos-title">Pontos de Coleta Cadastrados</h2>
+            <p className="secao-pontos-desc">
+              Utilize a barra de pesquisa ou os filtros de categoria para localizar
+              informações completas sobre cada tipo de instalação de descarte:
+            </p>
+          </div>
+
+          <FiltrosPontos
             termoBusca={termoBusca}
+            onTermoChange={setTermoBusca}
             categoriaAtiva={categoriaAtiva}
+            onCategoriaChange={setCategoriaAtiva}
             onLimpar={handleLimparFiltros}
+            totalResultados={pontosFiltrados.length}
           />
-        )}
 
-        {/* Guia Rápido por Código de Cores Oficial */}
-        <section className="guia-cores-section" aria-label="Código de cores da reciclagem">
+          {/* Exibição da Grade de Pontos ou Estado Vazio */}
+          {pontosFiltrados.length > 0 ? (
+            <PontosGrid pontos={pontosFiltrados} />
+          ) : (
+            <EmptyState
+              termoBusca={termoBusca}
+              categoriaAtiva={categoriaAtiva}
+              onLimpar={handleLimparFiltros}
+            />
+          )}
+        </section>
+
+        {/* 3. GUIA RÁPIDO POR CÓDIGO DE CORES OFICIAL */}
+        <section id="cores" className="guia-cores-section" aria-label="Código de cores da reciclagem">
           <h2 className="guia-cores-title">Código de Cores da Coleta Seletiva</h2>
           <p className="guia-cores-desc">
             Para descartes em lixeiras públicas e postos parceiros, memorize as cores padrão:
@@ -87,7 +110,7 @@ export function PontosPage() {
             <div className="cor-card cor-papel">
               <span className="cor-badge">Azul</span>
               <strong>Papel & Papelão</strong>
-              <p>Jornais, caixas secas, cadernos e embalagens.</p>
+              <p>Jornais, caixas secas, cadernos e embalagens limpas.</p>
             </div>
             <div className="cor-card cor-plastico">
               <span className="cor-badge">Vermelho</span>
@@ -102,7 +125,7 @@ export function PontosPage() {
             <div className="cor-card cor-metal">
               <span className="cor-badge">Amarelo</span>
               <strong>Metais</strong>
-              <p>Latinhas de alumínio, tampas e ferragens.</p>
+              <p>Latinhas de alumínio, tampas e ferragens limpas.</p>
             </div>
           </div>
         </section>
@@ -114,7 +137,7 @@ export function PontosPage() {
           &copy; 2026 <strong>ReciclaFácil</strong> — Conscientização e tecnologia para cidades mais limpas.
         </p>
         <p className="footer-subtext">
-          Projeto desenvolvido para descarte consciente e reciclagem inteligente.
+          Consulte o ponto de coleta ideal para cada item e ajude a preservar o nosso planeta.
         </p>
       </footer>
     </div>

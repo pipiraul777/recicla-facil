@@ -1,4 +1,5 @@
 import { pontosDeColeta, CATEGORIAS_PONTOS } from '../data/pontosDeColeta.js'
+import { PONTOS_POR_ITEM } from '../data/pontosPorItem.js'
 
 /**
  * Normaliza um texto removendo acentos, convertendo para minúsculas e limpando espaços.
@@ -99,3 +100,12 @@ export function obterTodosPontos() {
 export function obterCategorias() {
   return CATEGORIAS_PONTOS
 }
+
+/**
+ * Retorna a lista detalhada de pontos de coleta para cada item e material.
+ * @returns {Array}
+ */
+export function obterPontosPorItem() {
+  return PONTOS_POR_ITEM
+}
+

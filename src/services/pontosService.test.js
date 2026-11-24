@@ -5,6 +5,7 @@ import {
   filtrarPontos,
   obterTodosPontos,
   obterCategorias,
+  obterPontosPorItem,
 } from './pontosService.js'
 
 describe('Validação dos Critérios de Aceite BDD - Pontos de Coleta', () => {
@@ -179,6 +180,60 @@ describe('Validação dos Critérios de Aceite BDD - Pontos de Coleta', () => {
         'logistica-reversa',
         'coleta-comum',
       ])
+    })
+  })
+
+  // =========================================================================
+  // CENÁRIO 6: Pontos de Coleta por Item Específico
+  // =========================================================================
+  describe('Cenário 6: Pontos de Coleta por Item e Material', () => {
+    it('deve exportar catálogo com os 11 materiais/itens mapeados', () => {
+      const itens = obterPontosPorItem()
+      assert.equal(Array.isArray(itens), true)
+      assert.equal(itens.length, 11)
+    })
+
+    it('cada item deve conter ponto de coleta, locais, dicas e listas de descarte', () => {
+      const itens = obterPontosPorItem()
+      const camposObrigatorios = [
+        'id',
+        'nome',
+        'icone',
+        'cor',
+        'lixeiraCor',
+        'pontoColeta',
+        'locaisOndeEncontrar',
+        'comoDescartar',
+        'itensAceitos',
+        'itensProibidos',
+        'dicaOuro',
+        'palavrasChave',
+      ]
+
+      itens.forEach((item) => {
+        camposObrigatorios.forEach((campo) => {
+          assert.notEqual(
+            item[campo],
+            undefined,
+            `Campo obrigatório ${campo} ausente no item ${item.id}`
+          )
+        })
+        assert.equal(item.itensAceitos.length > 0, true)
+        assert.equal(item.itensProibidos.length > 0, true)
+        assert.equal(item.palavrasChave.length > 0, true)
+      })
+    })
+
+    it('deve cobrir materiais críticos de logística reversa e especiais (pilhas, lâmpadas, remédios, óleo)', () => {
+      const itens = obterPontosPorItem()
+      const ids = itens.map((i) => i.id)
+
+      assert.equal(ids.includes('pilhas-baterias'), true)
+      assert.equal(ids.includes('lampadas'), true)
+      assert.equal(ids.includes('eletronicos'), true)
+      assert.equal(ids.includes('medicamentos'), true)
+      assert.equal(ids.includes('oleo-cozinha'), true)
+      assert.equal(ids.includes('moveis-entulho'), true)
     })
   })
 })
