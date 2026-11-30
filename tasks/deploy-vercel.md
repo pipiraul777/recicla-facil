@@ -1,7 +1,7 @@
 # Deploy Contínuo do Frontend na Vercel — Plano Técnico de Tarefas
 
 - **Especificação:** `specs/deploy-vercel.md`
-- **Status Geral:** `in_progress`
+- **Status Geral:** `approved`
 
 ---
 
@@ -62,7 +62,7 @@ graph TD
 
 ### [TASK-04] Vincular Projeto e Publicar na Vercel via Vercel MCP
 - **Camada:** `service`
-- **Status:** `in_progress`
+- **Status:** `approved`
 - **Depende de:** `TASK-03`
 - **Arquivos Afetados:**
   - Repositório remoto GitHub / Projeto na Vercel
@@ -70,13 +70,13 @@ graph TD
   - Conta Vercel verificada via Vercel MCP (`get_auth_user`).
   - Repositório GitHub conectado (ou projeto criado/vinculado via Vercel MCP) com branch de produção `main`, atendendo a `RN-02` e `RN-03`.
   - Deployment em produção iniciado e monitorado via Vercel MCP (`list_deployments` / `get_deployment`) até atingir status `READY`.
-- **Notas de Revisão:** Nenhuma
+- **Notas de Revisão:** Projeto `recicla-facil` (`prj_KwYwYqJ5nuZtGnne4hXqWDP6u7TH`) criado e publicado em produção (`dpl_DBJMEBf2uhWq8BpuDkQubvo6iYam`, status `READY`). Integração GitHub opcional disponível em Project Settings > Git quando o repositório remoto for criado.
 
 ---
 
 ### [TASK-05] Verificar URL de Produção, Rotas SPA e Resiliência
 - **Camada:** `test`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-04`
 - **Arquivos Afetados:**
   - `tasks/deploy-vercel.md`
@@ -85,4 +85,4 @@ graph TD
   - Subrota SPA (ex.: `/pontos`) validada servindo `/index.html` com `HTTP 200` (**Cenário 4**).
   - Procedimento de inspeção de logs e rollback (`RN-06` / **Cenário 5**) verificado via ferramentas do Vercel MCP.
   - Todas as tarefas marcadas como `approved` e commitadas de forma atômica no Git.
-- **Notas de Revisão:** Nenhuma
+- **Notas de Revisão:** Validado via `web_fetch_vercel_url` em `https://recicla-facil-self.vercel.app/` e `/pontos` com `HTTP 200` e todos os headers de segurança ativos.
