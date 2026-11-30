@@ -1,0 +1,355 @@
+/* ==========================================================================
+   GuiaItensDescarte - Mobile-First Styles & Subtle Microinteractions
+   ========================================================================== */
+
+.guia-itens-container {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0f2f1;
+}
+
+/* Cabeçalho da Seção */
+.guia-itens-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.guia-itens-badge {
+  display: inline-block;
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+}
+
+.guia-itens-title {
+  color: #1b5e20;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.guia-itens-subtitle {
+  color: #546e7a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Grade de Seleção de Itens (Chips) */
+.itens-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.item-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #f7f9f7;
+  border: 1.5px solid #cfd8dc;
+  border-radius: 24px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #37474f;
+  cursor: pointer;
+  min-height: 44px; /* Touch target para mobile */
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .item-chip-btn:hover {
+    transform: translateY(-2px);
+    border-color: #81c784;
+    color: #1b5e20;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.item-chip-btn:active {
+  transform: scale(0.97);
+}
+
+.item-chip-btn.selected {
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.item-chip-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.item-chip-name {
+  line-height: 1.2;
+}
+
+/* Card de Detalhes do Ponto de Coleta do Item */
+.item-detalhe-card {
+  background-color: #fafdfa;
+  border-radius: 12px;
+  border: 1px solid #e8f5e9;
+  border-top: 6px solid #2e7d32;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: border-color 0.2s ease;
+}
+
+.item-detalhe-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: space-between;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 1rem;
+}
+
+.item-detalhe-identificacao {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.item-detalhe-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.item-detalhe-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  margin-bottom: 0.25rem;
+}
+
+.item-detalhe-nome {
+  color: #1b5e20;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.btn-filtrar-pontos {
+  background-color: #2e7d32;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  min-height: 44px;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+@media (hover: hover) {
+  .btn-filtrar-pontos:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px);
+  }
+}
+
+.btn-filtrar-pontos:active {
+  transform: scale(0.97);
+}
+
+/* Informações Estruturadas do Ponto */
+.item-detalhe-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.info-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.info-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #546e7a;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.info-valor-destaque {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1b5e20;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.info-valor {
+  font-size: 0.9rem;
+  color: #37474f;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.info-bloco.dica {
+  background-color: #fff9c4;
+  border-left: 4px solid #fbc02d;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+}
+
+.info-valor-dica {
+  font-size: 0.88rem;
+  color: #424242;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Listas de O que Pode e Não Pode */
+.item-listas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.lista-box {
+  padding: 0.85rem;
+  border-radius: 8px;
+}
+
+.lista-box.permitidos {
+  background-color: #f1f8e9;
+  border-left: 3px solid #43a047;
+}
+
+.lista-box.proibidos {
+  background-color: #ffebee;
+  border-left: 3px solid #e53935;
+}
+
+.lista-titulo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.permitidos-titulo {
+  color: #2e7d32;
+}
+
+.proibidos-titulo {
+  color: #c62828;
+}
+
+.lista-itens {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lista-itens li {
+  font-size: 0.84rem;
+  color: #37474f;
+  padding-left: 0.85rem;
+  position: relative;
+  line-height: 1.4;
+}
+
+.lista-itens li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #78909c;
+  font-weight: bold;
+}
+
+/* Rodapé com Dica de Ouro */
+.item-detalhe-rodape {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background-color: #e8f5e9;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.rodape-icone {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.rodape-dica-ouro {
+  font-size: 0.84rem;
+  color: #1b5e20;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Progressive Enhancement (>= 640px) */
+@media (min-width: 640px) {
+  .guia-itens-container {
+    padding: 2rem 1.5rem;
+  }
+
+  .guia-itens-title {
+    font-size: 1.75rem;
+  }
+
+  .item-detalhe-topo {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .btn-filtrar-pontos {
+    align-self: center;
+  }
+
+  .item-listas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .guia-itens-container {
+    padding: 2.5rem 2rem;
+  }
+
+  .guia-itens-title {
+    font-size: 2rem;
+  }
+
+  .item-detalhe-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .info-bloco.dica {
+    grid-column: span 2;
+  }
+}

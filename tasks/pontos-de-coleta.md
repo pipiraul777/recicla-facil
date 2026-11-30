@@ -1,7 +1,7 @@
 # Listagem de Pontos de Coleta — Plano Técnico de Tarefas
 
 - **Especificação:** `specs/pontos-de-coleta.md`
-- **Status Geral:** `pending`
+- **Status Geral:** `approved`
 
 ---
 
@@ -15,6 +15,7 @@ graph TD
     TASK-03 --> TASK-05["TASK-05: Tela Principal e Layout Responsivo (ui)"]
     TASK-04 --> TASK-05
     TASK-05 --> TASK-06["TASK-06: Suíte de Testes dos Cenários de Aceite BDD (test)"]
+    TASK-06 --> TASK-07["TASK-07: Resolução Universal de Busca por Itens e Destinação de Resíduos (feature)"]
 ```
 
 ---
@@ -23,7 +24,7 @@ graph TD
 
 ### [TASK-01] Modelagem de Dados e Dataset Inicial dos Pontos de Coleta
 - **Camada:** `data_model`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `Nenhuma`
 - **Arquivos Afetados:**
   - `src/data/pontosDeColeta.js`
@@ -48,7 +49,7 @@ graph TD
 
 ### [TASK-02] Serviço de Busca, Filtragem e Normalização Textual
 - **Camada:** `service`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-01`
 - **Arquivos Afetados:**
   - `src/services/pontosService.js`
@@ -72,7 +73,7 @@ graph TD
 
 ### [TASK-03] Componentes Visuais dos Cartões de Descarte (PontoCard e PontosGrid)
 - **Camada:** `ui`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-01`
 - **Arquivos Afetados:**
   - `src/components/PontoCard.jsx`
@@ -97,7 +98,7 @@ graph TD
 
 ### [TASK-04] Controles de Busca, Filtros por Categoria e Estado Vazio (EmptyState)
 - **Camada:** `ui`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-02`
 - **Arquivos Afetados:**
   - `src/components/FiltrosPontos.jsx`
@@ -126,7 +127,7 @@ graph TD
 
 ### [TASK-05] Integração da Tela Principal de Pontos e Layout Responsivo
 - **Camada:** `ui`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-03`, `TASK-04`
 - **Arquivos Afetados:**
   - `src/pages/PontosPage.jsx`
@@ -151,7 +152,7 @@ graph TD
 
 ### [TASK-06] Suíte de Testes dos Cenários de Aceite BDD
 - **Camada:** `test`
-- **Status:** `pending`
+- **Status:** `approved`
 - **Depende de:** `TASK-05`
 - **Arquivos Afetados:**
   - `src/services/pontosService.test.js`
@@ -169,4 +170,34 @@ graph TD
   - Relatório de execução limpo sem falhas.
 - **Critérios de Verificação:**
   - Execução de `npm test` finaliza com código de saída 0 e todas as asserções validadas.
+- **Notas de Revisão:** Nenhuma
+
+---
+
+### [TASK-07] Resolução Universal de Busca por Itens e Destinação Precisa de Resíduos
+- **Camada:** `feature`
+- **Status:** `approved`
+- **Depende de:** `TASK-06`
+- **Arquivos Afetados:**
+  - `src/data/dicionarioResiduos.js`
+  - `src/data/pontosDeColeta.js`
+  - `src/services/pontosService.js`
+  - `src/components/ResultadoDestinacao.jsx`
+  - `src/components/ResultadoDestinacao.css`
+  - `src/components/GuiaItensDescarte.jsx`
+  - `src/pages/PontosPage.jsx`
+  - `src/services/pontosService.test.js`
+- **Descrição Detalhada:**
+  Expandir o sistema de busca para que qualquer resíduo, material ou objeto cotidiano pesquisado (vidro, óleo de cozinha, espelho, caixa de pizza, sofá, pilhas, remédios, eletrônicos, etc.) seja prontamente identificado e destinado ao ponto de descarte correto:
+  - Criar catálogo abrangente em `src/data/dicionarioResiduos.js`.
+  - Enriquecer `pontosDeColeta.js` com vidros, óleo, eletrônicos volumosos e rejeitos de difícil reciclagem.
+  - Criar função `identificarDestinoItem(termo)` em `src/services/pontosService.js`.
+  - Criar componente visual `ResultadoDestinacao.jsx` para apresentar o destino imediato com badge colorido, orientações de preparo e dica de sustentabilidade.
+  - Integrar com `PontosPage.jsx` e `GuiaItensDescarte.jsx`, sincronizando chips e buscas.
+  - Adicionar testes de aceitação BDD (Cenário 7) com 100% de cobertura.
+- **Definição de Conclusão (DoD):**
+  - Módulos criados e integrados sem erros de lint (`oxlint`) e com build bem-sucedido.
+  - Testes cobrindo vidros, óleo de cozinha, espelhos, caixas de pizza, eletrônicos e pilhas.
+- **Critérios de Verificação:**
+  - `npm test && npm run lint && npm run build` passando limpo.
 - **Notas de Revisão:** Nenhuma

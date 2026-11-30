@@ -1,0 +1,28 @@
+/* ==========================================================================
+   PontosGrid - Mobile-First Grid Container
+   ========================================================================== */
+
+/* Layout Base (Mobile 320px+): 1 Coluna */
+.pontos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Tablet (>= 640px): 2 Colunas */
+@media (min-width: 640px) {
+  .pontos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Desktop Médio e Grande (>= 1024px): Grade Adaptativa */
+@media (min-width: 1024px) {
+  .pontos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+  }
+}

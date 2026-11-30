@@ -58,6 +58,7 @@ O repositório possui instaladas e ativas as seguintes skills de automação em 
 | **`spec-verifier`** | QA / Auditoria | Valida a implementação do código contra as especificações e tarefas. |
 | **`git-commit`** | Padronização Git | Mensagens de commit atômicas alinhadas às [7 Regras de Chris Beams](https://cbea.ms/git-commit). |
 | **`release-manager`** | Release & Deploy | Gestão de branches, changelogs e deploys contínuos. |
+| **`react-developer`** | Especialista Frontend React | Desenvolvimento web com abordagem Mobile-First, filosofia "Menos é Mais" e microinterações táteis de hover e clique em CSS. |
 | **`flutter-developer`** | Especialista Mobile | Diretrizes para versão mobile multiplataforma caso expandido para aplicativo nativo. |
 
 ---
